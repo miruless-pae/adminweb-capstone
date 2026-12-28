@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { MoreHorizontal, Sparkles, RotateCw, Loader2 } from 'lucide-react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Tabs, Pagination, StatusPill } from '../users/page';
+import { Tabs, Pagination, StatusPill } from '@/components/admin/ListControls';
 import { InfoButton } from '@/components/ui/InfoButton';
 import { FilterSelect } from '@/components/ui/FilterSelect';
 import { adminAiJobs } from '@/lib/api/admin/monitoring';

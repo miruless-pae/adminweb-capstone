@@ -2,7 +2,7 @@
 import { Fragment, useState } from 'react';
 import { ChevronDown, ChevronUp, MoreHorizontal, Loader2, Search } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
-import { Pagination } from '../users/page';
+import { Pagination } from '@/components/admin/ListControls';
 import { adminActivityLogs } from '@/lib/api/admin/monitoring';
 import { ApiError } from '@/lib/api/client';
 

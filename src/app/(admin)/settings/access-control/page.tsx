@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { MoreHorizontal, Loader2 } from 'lucide-react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
-import { Tabs, Pagination, StatusPill } from '../../users/page';
+import { Tabs, Pagination, StatusPill } from '@/components/admin/ListControls';
 import { ConfirmAction } from '@/components/ui/ConfirmAction';
 import { Modal } from '@/components/ui/Modal';
 import { InviteAdminForm, type AdminValues } from '@/components/forms/InviteAdminForm';

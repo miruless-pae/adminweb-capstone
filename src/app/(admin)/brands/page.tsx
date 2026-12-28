@@ -3,7 +3,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { MoreHorizontal, Loader2 } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
-import { Pagination } from '../users/page';
+import { Pagination } from '@/components/admin/ListControls';
 import { InfoButton } from '@/components/ui/InfoButton';
 import { FilterSelect } from '@/components/ui/FilterSelect';
 import { adminBrands } from '@/lib/api/admin/monitoring';

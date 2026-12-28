@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowUpRight, Loader2, Calendar } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { adminPosts } from '@/lib/api/admin/monitoring';
 import { ApiError } from '@/lib/api/client';
-import { StatusPill } from '../../users/page';
+import { StatusPill } from '@/components/admin/ListControls';
 
 export default function PostDetailPage() {
   const { id } = useParams<{ id: string }>();

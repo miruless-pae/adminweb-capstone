@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useMutation } from '@tanstack/react-query';
 import { toast } from 'sonner';
@@ -12,10 +12,19 @@ import { UserRole } from '@/types/admin';
 import { setTokenCookie } from '@/lib/auth/cookie';
 import { VibrLogo } from '@/components/brand/VibrLogo';
 
+// useSearchParams butuh Suspense supaya halaman bisa di-prerender saat build.
 export default function LoginPage() {
+  return (
+    <Suspense>
+      <LoginForm />
+    </Suspense>
+  );
+}
+
+function LoginForm() {
   const router = useRouter();
   const search = useSearchParams();
-  const [email, setEmail] = useState('admin@vibr.app');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [show, setShow] = useState(false);
   const [remember, setRemember] = useState(true);
@@ -37,70 +46,73 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen grid grid-cols-1 lg:grid-cols-2 bg-gray-50">
       {/* ===== HERO SIDE (left) ===== */}
-      <div className="hidden lg:flex relative bg-gradient-to-br from-[#0A0E1A] via-[#111827] to-[#1E1B4B] text-white p-12 flex-col justify-between overflow-hidden">
+      <div className="hidden lg:flex relative bg-gradient-to-br from-[#0A0E1A] via-[#111827] to-[#1E1B4B] text-white overflow-hidden">
         {/* Decorative shapes */}
         <div className="absolute -top-40 -left-32 w-[520px] h-[520px] rounded-full bg-indigo-600/30 blur-3xl" />
         <div className="absolute top-1/3 -right-20 w-80 h-80 rounded-full bg-emerald-500/10 blur-3xl" />
         <div className="absolute bottom-12 -left-24 w-80 h-80 rounded-full bg-indigo-800/40 blur-2xl" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(99,102,241,0.15),transparent_50%)]" />
 
-        {/* Top: logo */}
-        <div className="relative z-10 flex items-center justify-between">
-          <VibrLogo variant="wordmark" className="h-9 w-auto" priority />
-          <div className="flex items-center gap-2 text-xs text-gray-400">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            System healthy
-          </div>
-        </div>
-
-        {/* Middle: headline */}
-        <div className="relative z-10 max-w-md">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 backdrop-blur border border-white/10 text-xs text-gray-200 mb-6">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-            Admin workspace · JWT secured
-          </div>
-          <h1 className="text-[42px] leading-[1.1] font-bold tracking-tight">
-            Kelola platform <span className="text-indigo-400">VIBR</span><br />
-            dari satu dashboard.
-          </h1>
-          <p className="text-gray-400 mt-5 text-sm leading-relaxed">
-            Monitor user, brand, posting, komentar, dan AI jobs lintas Instagram, Facebook, dan Threads — plus atur model AI, feature flag, dan konfigurasi sistem.
-          </p>
-
-          {/* Feature pills */}
-          <div className="mt-8 grid grid-cols-2 gap-3 max-w-sm">
-            <FeaturePill icon={Users}    label="Monitoring 7 modul" />
-            <FeaturePill icon={Sparkles} label="AI models & cost cap" />
-            <FeaturePill icon={Layers}   label="Multi-platform API" />
-            <FeaturePill icon={BarChart3} label="Analytics real-time" />
-          </div>
-        </div>
-
-        {/* Bottom: mini dashboard preview */}
-        <div className="relative z-10 bg-white/95 backdrop-blur-sm text-gray-900 rounded-2xl p-5 shadow-2xl border border-white/20 max-w-md">
-          <div className="flex items-start justify-between mb-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-indigo-50 rounded-xl grid place-items-center">
-                <VibrLogo variant="mark" className="h-6 w-auto" />
-              </div>
-              <div>
-                <div className="font-bold leading-tight text-sm">Admin Dashboard</div>
-                <div className="text-xs text-gray-500">Live · VIBR Platform</div>
-              </div>
+        {/* Inner container: center horizontally in panel */}
+        <div className="relative z-10 flex flex-col justify-between w-full max-w-xl mx-auto px-10 py-12">
+          {/* Top: logo */}
+          <div className="flex items-center justify-between">
+            <VibrLogo variant="wordmark" className="h-9 w-auto" priority />
+            <div className="flex items-center gap-2 text-xs text-gray-400">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              System healthy
             </div>
-            <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-semibold">LIVE</span>
           </div>
-          <div className="grid grid-cols-3 gap-2 mb-3">
-            <MiniStat label="Users"  value="42"  color="text-indigo-600" />
-            <MiniStat label="Brands" value="26"  color="text-emerald-600" />
-            <MiniStat label="Posts"  value="38"  color="text-gray-900" />
-          </div>
-          <div className="flex items-center justify-between bg-gray-50 rounded-lg px-3 py-2.5">
-            <div className="flex items-center gap-2">
-              <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-              <span className="text-xs font-semibold">sdxl · 97% success</span>
+
+          {/* Middle: headline */}
+          <div className="py-10">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 backdrop-blur border border-white/10 text-xs text-gray-200 mb-6">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+              Admin workspace · JWT secured
             </div>
-            <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-medium">Healthy</span>
+            <h1 className="text-[42px] leading-[1.1] font-bold tracking-tight">
+              Kelola platform <span className="text-indigo-400">VIBR</span><br />
+              dari satu dashboard.
+            </h1>
+            <p className="text-gray-400 mt-5 text-sm leading-relaxed max-w-md">
+              Monitor user, brand, posting, komentar, dan AI jobs lintas Instagram, Facebook, dan Threads — plus atur model AI, feature flag, dan konfigurasi sistem.
+            </p>
+
+            {/* Feature pills */}
+            <div className="mt-8 grid grid-cols-2 gap-3">
+              <FeaturePill icon={Users}    label="Monitoring 7 modul" />
+              <FeaturePill icon={Sparkles} label="AI models & cost cap" />
+              <FeaturePill icon={Layers}   label="Multi-platform API" />
+              <FeaturePill icon={BarChart3} label="Analytics real-time" />
+            </div>
+          </div>
+
+          {/* Bottom: mini dashboard preview */}
+          <div className="bg-white/95 backdrop-blur-sm text-gray-900 rounded-2xl p-5 shadow-2xl border border-white/20">
+            <div className="flex items-start justify-between mb-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 bg-indigo-50 rounded-xl grid place-items-center">
+                  <VibrLogo variant="mark" className="h-6 w-auto" />
+                </div>
+                <div>
+                  <div className="font-bold leading-tight text-sm">Admin Dashboard</div>
+                  <div className="text-xs text-gray-500">Live · VIBR Platform</div>
+                </div>
+              </div>
+              <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-semibold">LIVE</span>
+            </div>
+            <div className="grid grid-cols-3 gap-2 mb-3">
+              <MiniStat label="Users"  value="42"  color="text-indigo-600" />
+              <MiniStat label="Brands" value="26"  color="text-emerald-600" />
+              <MiniStat label="Posts"  value="38"  color="text-gray-900" />
+            </div>
+            <div className="flex items-center justify-between bg-gray-50 rounded-lg px-3 py-2.5">
+              <div className="flex items-center gap-2">
+                <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+                <span className="text-xs font-semibold">sdxl · 97% success</span>
+              </div>
+              <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-medium">Healthy</span>
+            </div>
           </div>
         </div>
       </div>
@@ -141,7 +153,7 @@ export default function LoginPage() {
                 onChange={(e) => setEmail(e.target.value)}
                 autoComplete="email"
                 required
-                placeholder="admin@vibr.app"
+                placeholder="Masukkan email"
                 className="w-full h-12 pl-10 pr-3 border border-gray-200 rounded-xl text-sm bg-gray-50 focus:bg-white focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 focus:outline-none transition"
               />
             </div>
@@ -193,23 +205,8 @@ export default function LoginPage() {
             {login.isPending ? (
               <><Loader2 className="w-4 h-4 animate-spin" /> Signing in…</>
             ) : (
-              <>Sign in as Admin</>
+              <>Sign in</>
             )}
-          </button>
-
-          {/* SSO divider */}
-          <div className="flex items-center gap-3 my-6">
-            <div className="flex-1 h-px bg-gray-200" />
-            <span className="text-xs text-gray-400 uppercase tracking-wider">or continue with</span>
-            <div className="flex-1 h-px bg-gray-200" />
-          </div>
-
-          <button
-            type="button"
-            className="w-full h-12 border border-gray-200 bg-white rounded-xl flex items-center justify-center gap-3 text-sm font-semibold text-gray-700 hover:bg-gray-50 transition"
-          >
-            <GoogleIcon className="w-5 h-5" />
-            Google Workspace
           </button>
 
           <p className="text-center text-xs text-gray-400 mt-8">
@@ -238,16 +235,5 @@ function MiniStat({ label, value, color }: { label: string; value: string; color
       <div className="text-[10px] text-gray-500 uppercase tracking-wide">{label}</div>
       <div className={`font-bold text-lg ${color}`}>{value}</div>
     </div>
-  );
-}
-
-function GoogleIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden>
-      <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z" />
-      <path fill="#34A853" d="M12 24c3.24 0 5.96-1.08 7.94-2.91l-3.86-3c-1.08.72-2.45 1.16-4.08 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z" />
-      <path fill="#FBBC05" d="M5.27 14.29c-.24-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.07 0 12s.47 3.76 1.29 5.38l3.98-3.09z" />
-      <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09C6.22 6.86 8.87 4.75 12 4.75z" />
-    </svg>
   );
 }

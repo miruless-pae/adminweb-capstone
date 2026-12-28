@@ -1,7 +1,7 @@
 'use client';
 import { Users, Layers, FileText, Sparkles, History, Loader2, MessageSquare, Link2 } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
-import { StatusPill } from '../users/page';
+import { StatusPill } from '@/components/admin/ListControls';
 import { adminDashboard, adminUsers, adminSocialAccounts } from '@/lib/api/admin/monitoring';
 import { ApiError } from '@/lib/api/client';
 import { Platform } from '@/types/admin';

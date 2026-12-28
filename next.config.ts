@@ -2,6 +2,7 @@ import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  output: 'standalone', // dipakai Dockerfile
   // Proxy ke vibr-api di dev supaya cookie SameSite bisa kerja seamless.
   // Di production, pakai env NEXT_PUBLIC_API_URL dan panggil langsung.
   async rewrites() {

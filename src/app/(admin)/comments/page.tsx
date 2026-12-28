@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { MoreHorizontal, CheckSquare, Square, Loader2 } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
-import { Tabs, Pagination, StatusPill } from '../users/page';
+import { Tabs, Pagination, StatusPill } from '@/components/admin/ListControls';
 import { InfoButton } from '@/components/ui/InfoButton';
 import { FilterSelect } from '@/components/ui/FilterSelect';
 import { adminComments } from '@/lib/api/admin/monitoring';

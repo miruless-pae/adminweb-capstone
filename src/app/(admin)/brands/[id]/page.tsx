@@ -5,7 +5,7 @@ import { ArrowLeft, Loader2, Layers, User, Palette } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { adminBrands } from '@/lib/api/admin/monitoring';
 import { ApiError } from '@/lib/api/client';
-import { StatusPill } from '../../users/page';
+import { StatusPill } from '@/components/admin/ListControls';
 
 export default function BrandDetailPage() {
   const { id } = useParams<{ id: string }>();

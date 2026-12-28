@@ -6,7 +6,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { adminUsers } from '@/lib/api/admin/monitoring';
 import { ApiError } from '@/lib/api/client';
-import { StatusPill } from '../page';
+import { StatusPill } from '@/components/admin/ListControls';
 import { UserRole, UserStatus } from '@/types/admin';
 
 export default function UserDetailPage() {

@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { MoreHorizontal, Loader2 } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
-import { Pagination, StatusPill } from '../users/page';
+import { Pagination, StatusPill } from '@/components/admin/ListControls';
 import { FilterSelect } from '@/components/ui/FilterSelect';
 import { adminSocialAccounts } from '@/lib/api/admin/monitoring';
 import { Platform } from '@/types/admin';

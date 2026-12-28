@@ -6,7 +6,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { adminComments } from '@/lib/api/admin/monitoring';
 import { ApiError } from '@/lib/api/client';
-import { StatusPill } from '../../users/page';
+import { StatusPill } from '@/components/admin/ListControls';
 
 export default function CommentDetailPage() {
   const { id } = useParams<{ id: string }>();
