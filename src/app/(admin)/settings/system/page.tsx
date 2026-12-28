@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { Plus, AlertTriangle, Loader2 } from 'lucide-react';
+import { Plus, Loader2 } from 'lucide-react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { Toggle } from '@/components/ui/Toggle';
@@ -69,22 +69,7 @@ export default function SystemPage() {
   return (
     <div className="p-10">
       <h1 className="text-3xl font-bold">System</h1>
-      <p className="text-sm text-gray-500 mt-1 mb-6">Maintenance and feature flags.</p>
-
-      <div className="bg-amber-50 border border-amber-200 rounded-xl p-5 mb-6 flex items-start justify-between gap-4">
-        <div className="flex items-start gap-3">
-          <div className="w-10 h-10 bg-amber-100 rounded-lg grid place-items-center shrink-0">
-            <AlertTriangle className="w-5 h-5 text-amber-600" />
-          </div>
-          <div>
-            <div className="text-amber-700 font-bold">Maintenance mode</div>
-            <div className="text-sm text-gray-700 mt-1">
-              When enabled, user logins are blocked and a banner is shown across the app. Admin access is unaffected.
-            </div>
-          </div>
-        </div>
-        <Toggle defaultOn={false} label="Maintenance mode" />
-      </div>
+      <p className="text-sm text-gray-500 mt-1 mb-6">Feature flags.</p>
 
       <div className="bg-white border border-gray-200 rounded-xl p-6 mb-6">
         <div className="flex items-start justify-between mb-5">
