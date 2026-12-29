@@ -115,6 +115,8 @@ export interface FeatureFlag extends AuditedTimestamps {
   rolloutPercent: number;
   audience: Record<string, unknown>;
   badge: string | null;
+  // hanya di response list: true kalau backend benar-benar membaca flag ini
+  isConnected?: boolean;
 }
 
 export interface SystemSetting extends AuditedTimestamps {

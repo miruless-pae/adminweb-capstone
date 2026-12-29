@@ -76,7 +76,7 @@ export default function SystemPage() {
           <div>
             <h2 className="text-lg font-semibold">Feature flags</h2>
             <p className="text-sm text-gray-500 mt-1">
-              Live dari <code className="font-mono text-xs">/api/admin/feature-flags</code>.
+              Mematikan fitur langsung berlaku: permintaan pengguna ditolak backend.
             </p>
           </div>
           <button type="button" onClick={() => setAddFlagOpen(true)}
@@ -104,23 +104,35 @@ export default function SystemPage() {
             {flags.map((f) => (
               <div key={f.id} className="flex items-center justify-between py-4 gap-6">
                 <div className="min-w-0">
-                  <div className="font-mono font-semibold text-indigo-600">{f.key}</div>
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono font-semibold text-indigo-600">{f.key}</span>
+                    {f.isConnected === false && (
+                      <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 text-xs font-medium">
+                        Belum terhubung ke aplikasi
+                      </span>
+                    )}
+                  </div>
                   <div className="text-sm text-gray-700 font-medium mt-0.5">{f.label}</div>
                   {f.description && <div className="text-sm text-gray-500 mt-0.5">{f.description}</div>}
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className="text-sm text-gray-500 mr-2">{f.rolloutPercent}% rollout</span>
+                  {f.state === FeatureFlagState.PARTIAL && (
+                    <span className="text-sm text-gray-500 mr-2">{f.rolloutPercent}% rollout</span>
+                  )}
                   <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium ${badgeClr(f.state)}`}>
                     {f.state !== FeatureFlagState.OFF && <span className="w-1.5 h-1.5 rounded-full bg-current" />}
                     {f.state}
                   </span>
-                  <Toggle defaultOn={f.state === FeatureFlagState.ON} label={f.key}
+                  <Toggle checked={f.state === FeatureFlagState.ON} label={f.key} disabled={toggleMut.isPending}
                     onChange={() => toggleMut.mutate(f)} toastOnChange={false} />
                   <button type="button" onClick={() => setEditingId(f.id)}
                     className="h-9 px-3 border border-gray-200 rounded-lg text-xs font-semibold hover:bg-gray-50">Edit</button>
-                  <ConfirmAction message={`Delete flag "${f.key}"?`} successMessage={`${f.key} deleted`}
-                    onConfirm={() => removeMut.mutate(f.id)}
-                    className="h-9 px-3 border border-rose-200 text-rose-600 rounded-lg text-xs font-semibold hover:bg-rose-50">Delete</ConfirmAction>
+                  {/* flag bawaan aplikasi tidak bisa dihapus, hanya dimatikan */}
+                  {!f.isConnected && (
+                    <ConfirmAction message={`Delete flag "${f.key}"?`}
+                      onConfirm={() => removeMut.mutate(f.id)}
+                      className="h-9 px-3 border border-rose-200 text-rose-600 rounded-lg text-xs font-semibold hover:bg-rose-50">Delete</ConfirmAction>
+                  )}
                 </div>
               </div>
             ))}

@@ -41,10 +41,10 @@ export function AddFlagForm({ onDone, onSubmit: onSubmitProp, defaults, mode = '
       <TextAreaField label="Description" rows={3} placeholder="Fitur apa yang di-gate oleh flag ini…"
         error={errors.description?.message} {...register('description')} />
       <TextField label="Rollout %" type="number" min="0" max="100" placeholder="10"
-        hint="0 = tidak ada user, 100 = semua user" error={errors.rolloutPercent?.message} {...register('rolloutPercent')} />
+        hint="Hanya dipakai saat State = Partial" error={errors.rolloutPercent?.message} {...register('rolloutPercent')} />
       <SelectField label="State" error={errors.state?.message}
         options={[
-          { value: 'off',     label: 'Off (internal only)' },
+          { value: 'off',     label: 'Off (mati untuk semua user)' },
           { value: 'partial', label: 'Partial (rollout %)' },
           { value: 'on',      label: 'On (all users)' },
         ]} {...register('state')} />
